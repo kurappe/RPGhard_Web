@@ -1,0 +1,464 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #29213e, #100e19 65%);
+    color: #f4f0ff;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    background: #191624;
+    border: 2px solid #655080;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 0 25px rgba(130, 80, 190, 0.2),
+                0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    width: 100%;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.game-header h1 {
+    font-size: 30px;
+    letter-spacing: 5px;
+    color: #e3caff;
+}
+
+.game-header p {
+    color: #b58ae8;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-top: 5px;
+}
+
+.reset-button {
+    display: block;
+    margin: 0 0 15px auto;
+    padding: 8px 12px;
+    background: #30273e;
+    border: 1px solid #796091;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+/* タイトル */
+
+.title-art {
+    text-align: center;
+    font-size: 100px;
+    margin: 35px 0 15px;
+    filter: drop-shadow(0 0 15px #b47aff);
+}
+
+.intro {
+    text-align: center;
+    color: #b58ae8;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+}
+
+.main-button {
+    width: 100%;
+    min-height: 60px;
+    border: 1px solid #a77bd1;
+    border-radius: 10px;
+    background: #49345f;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.main-button:hover {
+    background: #654985;
+    transform: translateY(-2px);
+}
+
+/* 難易度 */
+
+.difficulty-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.difficulty-button {
+    width: 100%;
+    padding: 18px;
+    text-align: left;
+    border: 1px solid #796091;
+    border-radius: 12px;
+    background: #30273e;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.difficulty-button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
+.difficulty-button strong {
+    display: block;
+    font-size: 21px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.difficulty-button small {
+    display: block;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #d0c5df;
+}
+
+.difficulty-button.hard {
+    border-left: 5px solid #7bbd91;
+}
+
+.difficulty-button.very-hard {
+    border-left: 5px solid #e6ad58;
+}
+
+.difficulty-button.nightmare {
+    border-left: 5px solid #d66b85;
+}
+
+/* イベント設定 */
+
+.setting-description {
+    text-align: center;
+    color: #c8bdd8;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.event-group {
+    background: #211c2d;
+    border: 1px solid #554568;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.event-group h2 {
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    color: #c5a5ed;
+}
+
+.event-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 5px;
+    border-top: 1px solid #3c334b;
+    cursor: pointer;
+}
+
+.event-option span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.event-option strong {
+    font-size: 16px;
+}
+
+.event-option small {
+    font-size: 12px;
+    color: #aaa0bb;
+}
+
+.event-option input {
+    width: 22px;
+    height: 22px;
+    accent-color: #a77bd1;
+    flex-shrink: 0;
+}
+
+/* 強制ON */
+
+.event-option.is-locked {
+    background: rgba(120, 100, 150, 0.18);
+    border-radius: 7px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.event-option.is-locked strong::after {
+    content: " 🔒";
+    font-size: 12px;
+}
+
+.event-option.is-locked input {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* 使用不可 */
+
+.event-option.is-unavailable {
+    opacity: 0.35;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 7px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.event-option.is-unavailable strong::after {
+    content: " ×";
+    color: #ff7777;
+    font-size: 18px;
+}
+
+.event-option.is-unavailable input {
+    cursor: not-allowed;
+}
+
+/* 戦闘画面 */
+
+.battle-field {
+    background: linear-gradient(145deg, #29243a, #171522);
+    border: 1px solid #554568;
+    border-radius: 14px;
+    padding: 20px 15px;
+}
+
+.character {
+    text-align: center;
+}
+
+.character-icon {
+    font-size: 65px;
+    margin-bottom: 8px;
+}
+
+.monster-icon {
+    filter: drop-shadow(0 0 12px #b47aff);
+}
+
+.hero-icon {
+    filter: drop-shadow(0 0 12px #65aaff);
+}
+
+.character h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.character p {
+    font-size: 15px;
+    margin-top: 6px;
+    color: #d2c9e3;
+}
+
+.monster-area,
+.hero-area {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+}
+
+/* 戦闘ログ */
+
+.battle-message {
+    margin: 20px 0;
+    padding: 10px;
+    background: #100e19;
+    border: 1px solid #75608d;
+    border-radius: 10px;
+}
+
+#battle-log {
+    height: 105px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 5px;
+    padding: 5px;
+    text-align: left;
+}
+
+.message {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #f0dfff;
+}
+
+#battle-log p {
+    margin: 0;
+    min-height: 1.4em;
+    overflow-wrap: anywhere;
+}
+
+#battle-log::-webkit-scrollbar {
+    width: 6px;
+}
+
+#battle-log::-webkit-scrollbar-track {
+    background: #191624;
+    border-radius: 10px;
+}
+
+#battle-log::-webkit-scrollbar-thumb {
+    background: #75608d;
+    border-radius: 10px;
+}
+
+/* コマンド */
+
+.command-area {
+    margin-top: 25px;
+}
+
+.command-area h2 {
+    font-size: 17px;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 15px;
+    color: #c5a5ed;
+}
+
+.commands {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.commands button {
+    min-height: 65px;
+    border: 1px solid #796091;
+    border-radius: 10px;
+    background: #30273e;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.commands button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: #49375e;
+    box-shadow: 0 5px 15px rgba(160, 100, 220, 0.2);
+}
+
+.commands button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.attack-button {
+    border-bottom: 3px solid #d66b75 !important;
+}
+
+.magic-button {
+    border-bottom: 3px solid #8b75df !important;
+}
+
+.counter-button {
+    border-bottom: 3px solid #559ccf !important;
+}
+
+/* クリア画面 */
+
+.clear-art {
+    text-align: center;
+    font-size: 90px;
+    margin: 20px 0;
+    filter: drop-shadow(0 0 15px #e6bd65);
+}
+
+.clear-message {
+    text-align: center;
+    color: #f1d18b;
+    font-size: 25px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.clear-details {
+    background: #211c2d;
+    border: 1px solid #554568;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.clear-details p {
+    padding: 8px 0;
+    border-bottom: 1px solid #3c334b;
+    color: #e4d9f2;
+    text-align: center;
+}
+
+.clear-details p:last-child {
+    border-bottom: none;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #746a83;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+    .game-container {
+        padding: 16px;
+    }
+
+    .game-header h1 {
+        font-size: 24px;
+    }
+
+    .commands {
+        grid-template-columns: 1fr;
+    }
+
+    .commands button {
+        min-height: 55px;
+    }
+
+    .character-icon {
+        font-size: 55px;
+    }
+
+    .clear-message {
+        font-size: 21px;
+    }
+}

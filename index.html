@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG HARD EDITION</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-container">
+
+    <button id="reset-button" class="reset-button hidden">
+        タイトルへ戻る
+    </button>
+
+    <!-- タイトル画面 -->
+    <section id="title-screen" class="screen">
+        <header class="game-header">
+            <h1>RPG HARD EDITION</h1>
+            <p>THE SPECIAL BATTLE</p>
+        </header>
+
+        <div class="title-art">⚔️</div>
+        <p class="intro">強敵スライムに挑め。</p>
+
+        <button id="start-button" class="main-button">
+            ゲームスタート
+        </button>
+    </section>
+
+    <!-- 難易度選択 -->
+    <section id="difficulty-screen" class="screen hidden">
+        <header class="game-header">
+            <h1>SELECT DIFFICULTY</h1>
+            <p>難易度選択</p>
+        </header>
+
+        <div class="difficulty-list">
+            <button class="difficulty-button hard" data-difficulty="hard">
+                <strong>HARD</strong>
+                <small>通常のイベントルールで戦う基本難易度。</small>
+            </button>
+
+            <button class="difficulty-button very-hard" data-difficulty="veryHard">
+                <strong>VERY HARD</strong>
+                <small>悪夢・悪運が強制ON。さらに毎ターン独立して50%の確率で悪夢か悪運が発生。</small>
+            </button>
+
+            <button class="difficulty-button nightmare" data-difficulty="nightmare">
+                <strong>NIGHTMARE</strong>
+                <small>VERY HARDの追加ルールに加え、奇跡・吸収は使用不可。</small>
+            </button>
+        </div>
+    </section>
+
+    <!-- イベント設定 -->
+    <section id="settings-screen" class="screen hidden">
+        <header class="game-header">
+            <h1>EVENT SETTINGS</h1>
+            <p>イベント設定</p>
+        </header>
+
+        <p class="setting-description">
+            戦闘中に発生するイベントを選択してください。
+        </p>
+
+        <div class="event-group">
+            <h2>発生するイベント</h2>
+
+            <label class="event-option">
+                <span>
+                    <strong>奇跡</strong>
+                    <small>次の攻撃ダメージが2倍！</small>
+                </span>
+                <input type="checkbox" id="event-miracle" checked>
+            </label>
+
+            <label class="event-option">
+                <span>
+                    <strong>吸収</strong>
+                    <small>次の攻撃ダメージの半分を回復！</small>
+                </span>
+                <input type="checkbox" id="event-absorb" checked>
+            </label>
+
+            <label class="event-option">
+                <span>
+                    <strong>悪夢</strong>
+                    <small>次の敵行動が2回繰り返される！</small>
+                </span>
+                <input type="checkbox" id="event-nightmare" checked>
+            </label>
+
+            <label class="event-option">
+                <span>
+                    <strong>悪運</strong>
+                    <small>次の必殺返しが無効になる！</small>
+                </span>
+                <input type="checkbox" id="event-badluck" checked>
+            </label>
+
+            <label class="event-option">
+                <span>
+                    <strong>再生</strong>
+                    <small>両者のHPが30回復！</small>
+                </span>
+                <input type="checkbox" id="event-rebirth" checked>
+            </label>
+
+            <label class="event-option">
+                <span>
+                    <strong>結界</strong>
+                    <small>次のターンは両者の被ダメージが半減！</small>
+                </span>
+                <input type="checkbox" id="event-barrier" checked>
+            </label>
+        </div>
+
+        <button id="battle-start-button" class="main-button">
+            戦闘開始
+        </button>
+    </section>
+
+    <!-- 戦闘画面 -->
+    <section id="battle-screen" class="screen hidden">
+        <header class="game-header">
+            <h1>RPG HARD EDITION</h1>
+            <p id="current-difficulty">BATTLE START</p>
+        </header>
+
+        <div class="battle-field">
+
+            <div class="monster-area">
+                <div class="character monster-icon">
+                    <div class="character-icon">🟣</div>
+                    <h2>スライム</h2>
+                    <p id="monster-form">第1形態：通常</p>
+                    <p id="monster-hp">HP：200 / 200</p>
+                </div>
+            </div>
+
+            <div class="battle-message">
+                <div class="message" id="battle-log">
+                    <p>戦闘開始！</p>
+                </div>
+            </div>
+
+            <div class="hero-area">
+                <div class="character hero-icon">
+                    <div class="character-icon">🛡️</div>
+                    <h2>勇者</h2>
+                    <p id="hero-hp">HP：150 / 150</p>
+                    <p id="hero-attack">攻撃力：30</p>
+                    <p id="focus-status"></p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="command-area">
+            <h2>COMMAND</h2>
+
+            <div class="commands">
+                <button id="attack-button" class="attack-button">攻撃</button>
+                <button id="magic-button" class="magic-button">魔法</button>
+                <button id="counter-button" class="counter-button">必殺返し</button>
+                <button id="focus-button">集中</button>
+                <button id="heal-button">回復</button>
+                <button id="wish-button">願望攻撃</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- クリア画面 -->
+    <section id="clear-screen" class="screen hidden">
+        <header class="game-header">
+            <h1>VICTORY</h1>
+            <p>CONGRATULATIONS</p>
+        </header>
+
+        <div class="clear-art">🏆</div>
+
+        <h2 id="clear-message" class="clear-message">
+            HARDクリアおめでとう！！
+        </h2>
+
+        <div class="clear-details">
+            <p id="clear-difficulty"></p>
+            <p id="clear-monster"></p>
+            <p id="clear-hp"></p>
+            <p id="clear-turns"></p>
+        </div>
+
+        <button id="retry-button" class="main-button">
+            もう一度挑戦
+        </button>
+    </section>
+
+    <footer>RPG HARD EDITION</footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
